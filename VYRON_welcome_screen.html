@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<title>VYRON — تواصل بلا حدود</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 28%,#123568 0,#07152e 46%,#030916 100%);color:#fff;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
+body:before,body:after{content:"";position:fixed;width:320px;height:320px;border:1px solid #16cfff55;border-radius:50%;filter:blur(1px);pointer-events:none}
+body:before{top:-190px;right:-130px;box-shadow:0 0 60px #16cfff22}
+body:after{bottom:-220px;left:-150px;border-color:#762dff66;box-shadow:0 0 70px #762dff33}
+.screen{width:min(100%,430px);min-height:100vh;padding:38px 26px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.mark{width:112px;height:112px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#123e69,#091a36);border:1px solid #16cfff88;box-shadow:0 0 35px #16cfff33,inset 0 0 24px #16cfff18;margin-bottom:22px;position:relative}
+.mark:before{content:"";position:absolute;inset:-9px;border:1px solid #762dff88;border-radius:38px;transform:rotate(12deg)}
+.mark span{font-size:74px;font-weight:900;line-height:1;color:#16cfff;text-shadow:0 0 18px #16cfff99;transform:skew(-8deg)}
+h1{font-size:42px;letter-spacing:5px;margin:0;font-weight:900}
+.tag{color:#9feaff;letter-spacing:1px;margin-top:9px;font-size:15px}
+h2{font-size:23px;margin:62px 0 10px}
+.desc{color:#a9bdd8;font-size:15px;margin:0 0 34px;text-align:center}
+.actions{width:100%;display:grid;gap:14px}
+button{width:100%;padding:17px 16px;border-radius:15px;font-size:17px;font-weight:bold;font-family:inherit;cursor:pointer}
+.primary{border:0;color:#06152c;background:linear-gradient(90deg,#16cfff,#65e6ff);box-shadow:0 8px 26px #16cfff35}
+.secondary{border:1px solid #16cfff;color:white;background:#0b1d38}
+.note{margin-top:48px;color:#718ba9;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102b4b;border:1px solid #16cfff88;color:#fff;padding:12px 18px;border-radius:12px;display:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="mark"><span>V</span></div>
+  <h1>VYRON</h1>
+  <div class="tag">تواصل بلا حدود</div>
+  <h2>مرحباً بك في VYRON</h2>
+  <p class="desc">عالم جديد للتواصل والمحادثات</p>
+  <div class="actions">
+    <button class="primary" onclick="notify('سيتم تفعيل إنشاء الحساب في المرحلة القادمة')">إنشاء حساب جديد</button>
+    <button class="secondary" onclick="notify('سيتم تفعيل تسجيل الدخول في المرحلة القادمة')">تسجيل الدخول</button>
+  </div>
+  <div class="note">VYRON · إصدار تجريبي للتصميم</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+function notify(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2400);
+}
+</script>
+</body>
+</html>
